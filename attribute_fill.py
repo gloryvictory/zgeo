@@ -10,6 +10,7 @@ from typing import List, Optional, Sequence, Tuple
 from qgis.core import QgsFieldConstraints, QgsVectorLayer
 from qgis.PyQt.QtCore import QMetaType, QVariant
 
+from .field_types import date_field_types, string_field_types
 from .attribute_check import (
     control_characters,
     control_character_label,
@@ -65,23 +66,8 @@ from .quality_check import (
 _LOGGER = logging.getLogger(__name__)
 
 
-def _field_type_set(qt6_names, qt5_names):
-    """Типы полей для сравнения с QgsField.type() в Qt5 и Qt6."""
-
-    values = []
-    for name in qt6_names:
-        value = getattr(QMetaType.Type, name, None)
-        if value is not None:
-            values.append(value)
-    for name in qt5_names:
-        value = getattr(QVariant, name, None)
-        if value is not None:
-            values.append(value)
-    return frozenset(values)
-
-
-_STRING_TYPES = _field_type_set(("String",), ("String",))
-_DATE_TYPES = _field_type_set(("Date", "DateTime"), ("Date", "DateTime"))
+_STRING_TYPES = string_field_types(QMetaType.Type, QVariant)
+_DATE_TYPES = date_field_types(QMetaType.Type, QVariant)
 
 
 class _ReadFailure(Exception):

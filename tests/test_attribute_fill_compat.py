@@ -1,9 +1,8 @@
 """Проверки совместимости атрибутивных проверок с Qt5 и Qt6.
 
-``attribute_fill.py`` импортирует QGIS, поэтому тесты разбирают исходник
-через ``ast``. В QGIS 4 / PyQt6 у класса ``QVariant`` нет атрибута
-``String``, поэтому сравнение типа поля должно идти через ``QMetaType.Type``
-с запасным вариантом ``QVariant`` для Qt5.
+``attribute_fill.py`` импортирует QGIS, поэтому здесь проверяется только
+подключение чистого помощника и обработка ошибок чтения. Сами типы полей
+исполняются в ``test_field_types.py`` с настоящими PyQt5/PyQt6.
 """
 
 from __future__ import annotations
@@ -37,18 +36,45 @@ class AttributeFillCompatibilityTests(unittest.TestCase):
         ):
             self.assertNotIn(forbidden, source)
 
-    def test_field_types_use_qmetatype_with_fallback(self) -> None:
+    def test_field_types_use_pure_compatibility_helper(self) -> None:
         source = SOURCE_PATH.read_text(encoding="utf-8")
         self.assertIn("QMetaType", source)
         self.assertIn("_STRING_TYPES", source)
         self.assertIn("_DATE_TYPES", source)
+        self.assertIn("string_field_types", source)
+        self.assertIn("date_field_types", source)
 
-    def test_field_type_helper_has_both_qt_branches(self) -> None:
-        helper = _functions().get("_field_type_set")
-        self.assertIsNotNone(helper)
-        source = ast.unparse(helper)
-        self.assertIn("QMetaType.Type", source)
-        self.assertIn("QVariant", source)
+
+class AttributeFillRuntimeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        try:
+            from zgeo import attribute_fill
+        except Exception as error:
+            raise unittest.SkipTest(
+                "QGIS is not available: {}".format(error)
+            ) from error
+        cls.attribute_fill = attribute_fill
+
+    def test_runtime_string_types_include_qstring(self) -> None:
+        from qgis.PyQt.QtCore import QMetaType
+
+        self.assertIn(
+            QMetaType.Type.QString,
+            self.attribute_fill._STRING_TYPES,
+        )
+
+    def test_runtime_date_types_include_qdate(self) -> None:
+        from qgis.PyQt.QtCore import QMetaType
+
+        self.assertIn(
+            QMetaType.Type.QDate,
+            self.attribute_fill._DATE_TYPES,
+        )
+        self.assertIn(
+            QMetaType.Type.QDateTime,
+            self.attribute_fill._DATE_TYPES,
+        )
 
 
 class ReadFailureTests(unittest.TestCase):

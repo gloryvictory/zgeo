@@ -1,3 +1,24 @@
+Version 1.41.4 — 2026-11-26
+Previous GitHub release: v1.41.3 (2026-11-24)
+
+Overview
+--------
+ZGeo 1.41.4 fixes attribute checks on Qt 6: field types are now compared
+through QMetaType.Type.QString, QDate and QDateTime instead of the removed
+QVariant.String/Date/DateTime aliases. Field-type selection is covered by
+behaviour tests under PyQt5 and PyQt6, so an empty type set can no longer
+slip through CI.
+
+Changes in 1.41.4
+-----------------
+- Attribute checks use QMetaType.Type.QString, QDate and QDateTime on Qt 6,
+  with QVariant fallbacks for Qt 5.
+- Text encoding, date, numeric-text, length, whitespace, blank-string and
+  control-character checks are applicable again under Qt 6.
+- Field-type selection runs as a behaviour test under PyQt5 and PyQt6 in CI.
+- Navigation failures now log the exception at debug level.
+- README documents that Qt 6 field-type compatibility is tested in CI.
+
 Version 1.41.3 — 2026-11-24
 Previous GitHub release: v1.41.2 (2026-11-24)
 

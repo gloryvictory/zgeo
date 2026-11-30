@@ -205,6 +205,7 @@ def select_only(layer: Any, feature_ids: Sequence[int]) -> int:
         layer.selectByIds(ids)
         selected = set(layer.selectedFeatureIds())
     except Exception:
+        _LOGGER.debug("Could not select features", exc_info=True)
         return 0
     return len(selected & set(ids))
 
@@ -270,6 +271,9 @@ def _call_if_any(target: Any, name: str, *args) -> bool:
     try:
         method(*args)
     except Exception:
+        _LOGGER.debug(
+            "QGIS interface call %s failed", name, exc_info=True
+        )
         return False
     return True
 
@@ -286,6 +290,7 @@ def _ensure_canvas_layer(canvas: Any, layer: Any) -> bool:
     try:
         current = list(canvas.layers())
     except Exception:
+        _LOGGER.debug("Could not read map canvas layers", exc_info=True)
         return False
     if layer in current:
         return True
@@ -295,6 +300,7 @@ def _ensure_canvas_layer(canvas: Any, layer: Any) -> bool:
     try:
         set_layers(current + [layer])
     except Exception:
+        _LOGGER.debug("Could not add layer to map canvas", exc_info=True)
         return False
     return True
 
@@ -318,6 +324,7 @@ def _zoom_to_layer(
                 zoom_to_ids(layer, list(feature_ids))
                 zoomed = True
             except Exception:
+                _LOGGER.debug("zoomToFeatureIds failed", exc_info=True)
                 zoomed = False
 
     if not zoomed:
@@ -329,6 +336,7 @@ def _zoom_to_layer(
             try:
                 layer_extent = layer.extent()
             except Exception:
+                _LOGGER.debug("Could not read layer extent", exc_info=True)
                 layer_extent = None
             if layer_extent is not None and not layer_extent.isEmpty():
                 extent = QgsRectangle(layer_extent)
@@ -336,6 +344,7 @@ def _zoom_to_layer(
             try:
                 source_crs = layer.crs()
             except Exception:
+                _LOGGER.debug("Could not read layer CRS", exc_info=True)
                 source_crs = None
             extent = _extent_in_canvas_crs(extent, source_crs, canvas)
             if extent is not None:
@@ -343,6 +352,7 @@ def _zoom_to_layer(
                     canvas.setExtent(extent)
                     zoomed = True
                 except Exception:
+                    _LOGGER.debug("Could not set map extent", exc_info=True)
                     zoomed = False
 
     refresh = getattr(canvas, "refresh", None)
@@ -365,6 +375,7 @@ def _extent_in_canvas_crs(
         settings = canvas.mapSettings()
         destination = settings.destinationCrs()
     except Exception:
+        _LOGGER.debug("Could not read map canvas CRS", exc_info=True)
         destination = None
     if destination is None or not destination.isValid():
         return extent
@@ -380,6 +391,9 @@ def _extent_in_canvas_crs(
         )
         return transform.transformBoundingBox(extent)
     except Exception:
+        _LOGGER.debug(
+            "Could not transform extent to the canvas CRS", exc_info=True
+        )
         return extent
 
 
@@ -391,6 +405,9 @@ def _features_extent(layer: Any, feature_ids: Sequence[int]):
     try:
         bbox = layer.boundingBoxOfSelected()
     except Exception:
+        _LOGGER.debug(
+            "Could not read the selected features extent", exc_info=True
+        )
         bbox = None
     if bbox is not None and not bbox.isEmpty():
         return QgsRectangle(bbox)
@@ -408,6 +425,7 @@ def _features_extent(layer: Any, feature_ids: Sequence[int]):
             else:
                 union.combineExtentWith(feature_box)
     except Exception:
+        _LOGGER.debug("Could not read feature geometries", exc_info=True)
         return None
     if union is not None and union.isEmpty():
         return None
@@ -430,6 +448,7 @@ def _resolve_iface(iface: Optional[Any]) -> Optional[Any]:
     try:
         from qgis.utils import iface as qgis_iface
     except Exception:
+        _LOGGER.debug("Could not import the QGIS iface", exc_info=True)
         return None
     return qgis_iface
 

@@ -35,7 +35,7 @@ The plugin adds a dedicated **“ZGeo”** toolbar to QGIS with a **“ZGeo Cata
 - the file list, statistics table and attribute field table can be exported to Excel, and the full file-list report can also be exported to standalone HTML; the format is selected in the **“Export”** menu; when exporting the list, format statistics are added as a separate worksheet, totals are added to the list and statistics, and Explorer opens with the selected file after saving; if the **“Issues”** column has been added, it is included in the export as well; for completed checks, the report also includes operation time and throughput in files per second and per minute;
 - the refresh button rescans the current folder.
 
-QGIS 3.16 and newer are supported, including QGIS 4 / Qt 6.
+QGIS 3.16 and newer are supported, including QGIS 4 / Qt 6. Qt 6 attribute field-type compatibility is tested under PyQt6 in CI.
 
 > The interface is available in Russian and English. Use the **“EN” / “RU”** button in the top-right corner of the panel to switch languages. Documentation is available in both languages.
 
