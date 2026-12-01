@@ -68,6 +68,7 @@ CHECK_METADATA_CRS = "metadata_crs"
 CHECK_PRJ = "prj_file"
 CHECK_GEOMETRY = "geometry_quality"
 CHECK_COORDINATES = "coordinates_quality"
+CHECK_EXTENT = "extent_quality"
 CHECK_TOPOLOGY = "topology_quality"
 CHECK_DUPLICATES = "duplicate_features"
 CHECK_DUPLICATES_COMBINED = "duplicate_combined"
@@ -94,6 +95,7 @@ SPATIAL_CHECK_KEYS = frozenset(
         CHECK_DUPLICATES,
         CHECK_DUPLICATES_COMBINED,
         CHECK_COORDINATES,
+        CHECK_EXTENT,
         CHECK_FILE_PATHS,
         CHECK_CONTENT_MISMATCH,
     }
@@ -196,6 +198,7 @@ PROBLEM_CHECKS = frozenset(
         CHECK_DUPLICATES,
         CHECK_DUPLICATES_COMBINED,
         CHECK_COORDINATES,
+        CHECK_EXTENT,
     }
 )
 
@@ -225,6 +228,7 @@ LAYER_PROBLEM_CHECKS = frozenset(
         CHECK_DUPLICATES,
         CHECK_DUPLICATES_COMBINED,
         CHECK_COORDINATES,
+        CHECK_EXTENT,
     }
 )
 
@@ -1589,6 +1593,60 @@ def check_definitions(
                     "Координата с абсолютным значением больше 1e9 — "
                     "отмечается «Слишком большая координата»."
                 ),
+            ),
+        ),
+        CheckDefinition(
+            key=CHECK_EXTENT,
+            label=tr("Проверка экстентов"),
+            description=tr(
+                "Проверяет пустые и вырожденные экстенты слоёв и выход "
+                "экстента за область системы координат."
+            ),
+            details=(
+                tr(
+                    "Для каждого пространственного слоя ZGeo читает "
+                    "экстент без перебора объектов. Пустой экстент, "
+                    "NaN/Inf и отрицательные размеры отмечаются как "
+                    "ошибка."
+                ),
+                tr(
+                    "У полигонального слоя нулевая ширина или высота "
+                    "считается вырожденным экстентом. У линейного слоя "
+                    "вырождением считается только экстент в точку: "
+                    "горизонтальная или вертикальная линия с нулевой "
+                    "высотой или шириной допустима. У точечного слоя "
+                    "нулевой экстент нормален."
+                ),
+                tr(
+                    "Экстент проекционного слоя преобразуется в WGS 84 и "
+                    "сравнивается с границами системы координат. Если "
+                    "экстент не пересекает границы CRS, ZGeo сообщает о "
+                    "чужой зоне, перепутанных осях или метрах под видом "
+                    "градусов. Для географических CRS сравнение "
+                    "выполняется напрямую."
+                ),
+                tr(
+                    "Проверка не читает объекты и не меняет данные; для "
+                    "растров проверяется экстент растра."
+                ),
+            ),
+            examples=(
+                tr(
+                    "Полигональный слой с нулевой шириной и высотой — "
+                    "отмечается «Вырожденный экстент полигонального "
+                    "слоя»."
+                ),
+                tr(
+                    "Слой EPSG:32637 с координатами 1500000, 5000000 — "
+                    "после преобразования в WGS 84 он оказывается вне "
+                    "зоны 36–42° в. д. — отмечается «Экстент вне области "
+                    "CRS»."
+                ),
+                tr(
+                    "Точечный слой в начале координат — нулевой экстент "
+                    "допустим."
+                ),
+                tr("Горизонтальная линия с нулевой высотой — допустима."),
             ),
         ),
     ]

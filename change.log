@@ -1,3 +1,26 @@
+Version 1.42.0 — 2026-12-01
+Previous GitHub release: v1.41.4 (2026-11-30)
+
+Overview
+--------
+ZGeo 1.42.0 adds a default-on extent check. It reads only layer extents, so
+it does not iterate features, and reports empty or degenerate extents,
+NaN/Inf values and extents that do not intersect the CRS bounds.
+
+Changes in 1.42.0
+-----------------
+- Added a default-on "Extent check" for vector and raster layers.
+- Empty extents, NaN/Inf values, negative sizes, zero-size polygons,
+  point-like line extents and zero-size rasters are reported.
+- Point layers and horizontal or vertical line layers keep their legal
+  zero-height or zero-width extents.
+- Projected extents are transformed to WGS 84 and compared with the CRS
+  bounds; geographic extents are compared directly. This catches a wrong
+  UTM zone, swapped axes and metres used as degrees.
+- Extents that merely touch the CRS boundary are allowed.
+- Added Russian and English descriptions, examples, issue messages, tests
+  and README documentation.
+
 Version 1.41.4 — 2026-11-26
 Previous GitHub release: v1.41.3 (2026-11-24)
 

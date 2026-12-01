@@ -392,6 +392,33 @@ class I18nTests(unittest.TestCase):
         )
         self.assertEqual(missing, [])
 
+    def test_extent_check_messages_have_english_translations(
+        self,
+    ) -> None:
+        path = Path(__file__).resolve().parents[1] / "extent_check.py"
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        sources = set()
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            function = node.func
+            if not isinstance(function, ast.Name):
+                continue
+            if function.id != "QualityIssue":
+                continue
+            if (
+                len(node.args) >= 2
+                and isinstance(node.args[1], ast.Constant)
+                and isinstance(node.args[1].value, str)
+            ):
+                sources.add(node.args[1].value)
+        missing = sorted(
+            source
+            for source in sources
+            if source not in EN_TRANSLATIONS
+        )
+        self.assertEqual(missing, [])
+
     def test_quality_check_messages_have_english_translations(
         self,
     ) -> None:

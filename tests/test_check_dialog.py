@@ -85,6 +85,19 @@ class CheckDefinitionsTests(unittest.TestCase):
         self.assertIn("CHECK_GEOMETRY", keys)
         self.assertIn("CHECK_COORDINATES", keys)
 
+    def test_extent_check_is_registered_as_spatial(self) -> None:
+        constants = _check_constants()
+        self.assertEqual(constants.get("CHECK_EXTENT"), "extent_quality")
+        self.assertIn("CHECK_EXTENT", _definition_keys())
+        self.assertIn(
+            "CHECK_EXTENT",
+            _frozenset_names("SPATIAL_CHECK_KEYS"),
+        )
+        self.assertIn(
+            "CHECK_EXTENT",
+            _frozenset_names("PROBLEM_CHECKS"),
+        )
+
     def test_prj_check_is_registered(self) -> None:
         constants = _check_constants()
         self.assertEqual(constants.get("CHECK_PRJ"), "prj_file")
@@ -441,6 +454,7 @@ class CheckDefinitionsTests(unittest.TestCase):
         self.assertIn("CHECK_SUSPICIOUS_FIELD_NAMES", unchecked)
         self.assertIn("CHECK_TEXT_ENCODING", unchecked)
         self.assertIn("CHECK_TOPOLOGY", unchecked)
+        self.assertNotIn("CHECK_EXTENT", unchecked)
 
     def test_all_checks_belong_to_exactly_one_quality_tab(self) -> None:
         spatial = _frozenset_names("SPATIAL_CHECK_KEYS")

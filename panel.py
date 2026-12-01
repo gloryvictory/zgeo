@@ -73,6 +73,7 @@ from .check_dialog import (
     CHECK_SUSPICIOUS_FIELD_NAMES,
     CHECK_CONTENT_MISMATCH,
     CHECK_COORDINATES,
+    CHECK_EXTENT,
     CHECK_CRS_QUALITY,
     CHECK_COUNT_QUALITY,
     CHECK_DATASET_INTEGRITY,
@@ -117,6 +118,7 @@ from .attribute_fill import (
 from .attribute_duplicates import inspect_attribute_duplicates
 from .dataset_size import DirectoryIndex, measure_geo_file_cached
 from .excel_export import SheetSpec
+from .extent_check import inspect_extent
 from .explorer import open_folder, reveal_files
 from .problem_navigation import load_and_show, navigate_to_issue
 from .project_loader import load_files_into_project
@@ -3472,6 +3474,8 @@ class ZGeoPanel(QDockWidget):
             return self._inspect_geometry_coordinates(
                 geo_file, file_info, check
             )
+        if check == CHECK_EXTENT:
+            return inspect_extent(geo_file)
         if check == CHECK_METADATA_CRS:
             return self._inspect_metadata_crs(geo_file, file_info)
         return [], False

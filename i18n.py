@@ -2217,6 +2217,71 @@ EN_TRANSLATIONS = {
         "A coordinate with an absolute value greater than 1e9 — "
         "“Excessively large coordinate” is flagged."
     ),
+    "Проверка экстентов": "Extent check",
+    "Проверяет пустые и вырожденные экстенты слоёв и выход экстента за область системы координат.": (
+        "Checks for empty and degenerate layer extents and for extents "
+        "outside the coordinate system bounds."
+    ),
+    "Для каждого пространственного слоя ZGeo читает экстент без перебора объектов. Пустой экстент, NaN/Inf и отрицательные размеры отмечаются как ошибка.": (
+        "For each spatial layer ZGeo reads the extent without iterating "
+        "over features. An empty extent, NaN/Inf values and negative sizes "
+        "are reported as errors."
+    ),
+    "У полигонального слоя нулевая ширина или высота считается вырожденным экстентом. У линейного слоя вырождением считается только экстент в точку: горизонтальная или вертикальная линия с нулевой высотой или шириной допустима. У точечного слоя нулевой экстент нормален.": (
+        "For a polygon layer, zero width or height is considered a "
+        "degenerate extent. For a line layer only a point-like extent is "
+        "considered degenerate: a horizontal or vertical line with zero "
+        "height or width is allowed. For a point layer a zero extent is "
+        "normal."
+    ),
+    "Экстент проекционного слоя преобразуется в WGS 84 и сравнивается с границами системы координат. Если экстент не пересекает границы CRS, ZGeo сообщает о чужой зоне, перепутанных осях или метрах под видом градусов. Для географических CRS сравнение выполняется напрямую.": (
+        "The extent of a projected layer is transformed to WGS 84 and "
+        "compared with the coordinate system bounds. If the extent does "
+        "not intersect the CRS bounds, ZGeo reports a wrong zone, swapped "
+        "axes or metres used as degrees. For geographic CRS the comparison "
+        "is performed directly."
+    ),
+    "Проверка не читает объекты и не меняет данные; для растров проверяется экстент растра.": (
+        "The check does not read features or modify data; for rasters the "
+        "raster extent is checked."
+    ),
+    "Полигональный слой с нулевой шириной и высотой — отмечается «Вырожденный экстент полигонального слоя».": (
+        "A polygon layer with zero width and height — “Degenerate polygon "
+        "extent” is flagged."
+    ),
+    "Слой EPSG:32637 с координатами 1500000, 5000000 — после преобразования в WGS 84 он оказывается вне зоны 36–42° в. д. — отмечается «Экстент вне области CRS».": (
+        "An EPSG:32637 layer with coordinates 1500000, 5000000 — after "
+        "transformation to WGS 84 it lies outside the 36–42° E zone — "
+        "“Extent outside the CRS bounds” is flagged."
+    ),
+    "Точечный слой в начале координат — нулевой экстент допустим.": (
+        "A point layer at the origin — a zero extent is allowed."
+    ),
+    "Горизонтальная линия с нулевой высотой — допустима.": (
+        "A horizontal line with zero height is allowed."
+    ),
+    "Слой «{}»: экстент пуст": "Layer “{}”: extent is empty",
+    "Слой «{}»: экстент содержит NaN/Inf: {}": (
+        "Layer “{}”: extent contains NaN/Inf: {}"
+    ),
+    "Слой «{}»: некорректный экстент: {}": (
+        "Layer “{}”: invalid extent: {}"
+    ),
+    "Слой «{}»: вырожденный экстент полигонального слоя: {}": (
+        "Layer “{}”: degenerate polygon extent: {}"
+    ),
+    "Слой «{}»: экстент линейного слоя вырожден в точку: {}": (
+        "Layer “{}”: line layer extent is a point: {}"
+    ),
+    "Слой «{}»: вырожденный экстент растра: {}": (
+        "Layer “{}”: degenerate raster extent: {}"
+    ),
+    "Слой «{}»: экстент вне области CRS: {} (границы CRS: {})": (
+        "Layer “{}”: extent is outside the CRS bounds: {} (CRS bounds: {})"
+    ),
+    "Слой «{}»: не удалось проверить экстент в области CRS: {}": (
+        "Layer “{}”: could not check the extent against the CRS bounds: {}"
+    ),
     "Нелатинское имя поля: {}": "Non-Latin field name: {}",
     "Слой «{}»: заполненность атрибутов {}% ({} из {} ячеек, пусто {}); низкая заполненность: {}; обязательные поля с пустыми значениями: {}": (
         "Layer “{}”: attribute fill {}% ({} of {} cells, {} empty); low "
